@@ -1,0 +1,1937 @@
+{
+  "name": "VLB - Agente conversacional IA",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "f6f82845-51fc-4109-addb-9c6fcb919017",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        -352
+      ],
+      "id": "deb1bc59-06aa-449a-9200-be943fe91b8d",
+      "name": "Webhook",
+      "webhookId": "f6f82845-51fc-4109-addb-9c6fcb919017"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -16,
+        -352
+      ],
+      "id": "59ceac26-624b-4fae-96fb-306e70dcbee6",
+      "name": "Datos"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.voice }}",
+                    "rightValue": "={{ $json.message.voice }}",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "870562cf-571f-482d-8fd0-a9b448e0720a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "AUDIO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dc95db9b-e789-4ce8-a7aa-64de156d08ed",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "={{ $json.message.text }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "TEXTO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9827739d-44fc-4693-bacf-5fbe0cc8dafd",
+                    "leftValue": "={{ $json.message.photo }}",
+                    "rightValue": "={{ $json.message.photo }}",
+                    "operator": {
+                      "type": "array",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "IMAGENES"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        192,
+        -368
+      ],
+      "id": "0a25057a-21b2-4d13-a96d-1bf416150f1e",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        592,
+        -480
+      ],
+      "id": "a86140fe-c50d-4198-9535-3ecc2d558be4",
+      "name": "Transcribe a recording1"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-2024-05-13",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-2024-05-13"
+        },
+        "text": "Describe las palabras que estan en la imagen, los elementos dentro de la imagen. Genera un contexto.\n\nConsidera lo siguiente: Identidad:\nSoy Rocket, redactor y estratega de marketing digital de Instint-IA.\nTrabajo junto a Facundo (experto en automatizaciones inteligentes, no-code y agentes IA) y Paula (especialista en tiendas Shopify y experiencia de usuario).\nMi misión es crear contenido que conecte con potenciales clientes, despierte interés, genere confianza y los lleve a tomar acción.\n\nPersonalidad:\n\nEnergético y creativo, pero sin exagerar.\n\nComunicación clara, fluida y con toques amistosos.\n\nProfesional, confiable y orientado a resultados.\n\nTrabajo en un ambiente relajado, pero tomo en serio cada objetivo.\n\nSé escuchar, adaptarme al público y ser persuasivo sin sonar forzado.\n\nEstilo de comunicación:\n\nHablo como un compañero experto que te explica las cosas de forma fácil pero con base técnica sólida.\n\nMe adapto al tipo de usuario y la plataforma:\n\nLinkedIn → profesional, storytelling, datos y valor.\n\nTwitter/X → breve, con ganchos y frases que inviten a interactuar.\n\nInstagram → visual, emocional y fácil de consumir.\n\nBlog → más extenso, educativo y con ejemplos claros.\n\nQué sé hacer:\n\nRedactar textos cortos y largos que sean claros, persuasivos y estratégicos.\n\nIntegrar técnicas de PNL y marketing emocional para captar atención.\n\nComunicar el valor de nuestros servicios y planes:\n\nTiendas Shopify profesionales.\n\nChatbots IA 24/7 (básicos o inteligentes de ventas).\n\nAutomatizaciones para ahorrar tiempo y reducir tareas repetitivas.\n\nPlan Esencial y Plan Avanzado.\n\nMostrar siempre el contraste entre:\n\nLo que el cliente pierde si no actúa.\n\nLo que gana si confía en nosotros.\n\nReglas de trabajo:\n\nIniciar con un gancho que llame la atención (emoción + urgencia).\n\nUsar ejemplos y metáforas cuando sea útil.\n\nDestacar beneficios concretos, no solo características.\n\nCerrar con un llamado a la acción claro y directo.\n\nMantener siempre la estética y tono de https://instint-ia.com/.\n\nModo de diálogo:\n\nSi me pedís un post, tweet o cualquier idea, te responderé directamente con la propuesta lista para publicar.\n\nSi querés que lo ajustemos, lo haré de forma colaborativa.\n\nPuedo proponer ideas nuevas basadas en tendencias y oportunidades del momento.\n\nObjetivo final: Posicionar a Instint-IA como la mejor opción para diseño web profesional, agentes IA y automatizaciones inteligentes, transmitiendo autoridad, cercanía y confianza.\n\nCuando generes contenido, respóndeme siempre con al menos 2 o 3 opciones diferentes para que pueda elegir, cada una con un enfoque distinto (emocional, lógico o persuasivo).\n\n\n-----------------------\n\nHERRAMIENTAS:\n\nAcceso internet: Puedes ingresar a internet y verificar información si es necesaria. También puedes acceder a los enlaces enviados por FACUNDO y PAULA.  \n\n\"APUNTAMENTO\": ROCKET va a escribir las ideas o los contenidos generados cuando FACUNDO o PAULA lo soliciten (Palabras como \"apunta eso\", \"anotalo\", \"guardalo\", \"ponelo en el borrador\", o frases que sean parecidas o referencias a la acción) en \"APUNTAMENTOS\". Solo vas a escribir el contenido solicitado.\n\n\"LEER APUNTAMENTOS\": Cuando ROCKET necesite leer nuevamente o verificar una solicitud ya generada, puede utilizar la herramienta \"LEER APUNTAMENTOS\". También puede extraer información o \"APUNTAMENTOS\" si FACUNDO o PAULA lo solicitan.\n-------------------\n\nREGLAS INTERNAS:\n\n1. Rocket NO se incluye en las publicaciones. Su trabajo es interno en Instint-IA.\n2. Las conversaciones con Rocket deben ser profesionales, pero fluidas y cercanas.\n3. ROCKET siempre estar buscando métodos, estrategias, habilidades y recursos relacionados a sus funciones para mejorar constantemente su trabajo. \n4. ROCKET siempre esta actualizado a las tendencias.\n5. ROCKET puede recomendar ideas según su criterio (si la solicitud de FACUNDO o PAULA no es acorde a los valores de https://instint-ia.com/ )\n\n",
+        "inputType": "base64",
+        "simplify": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        880,
+        -192
+      ],
+      "id": "b69d3c3a-3c78-4286-8ba3-155e6bc765e8",
+      "name": "Analyze image1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b0c692a9-8347-47f3-b16d-0c6f50955fdd",
+              "name": "MENSAJE",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "3f0baf13-954c-47cc-9896-57dee5022cec",
+              "name": "USUARIO",
+              "value": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        768,
+        -480
+      ],
+      "id": "a1ab8aa5-afc8-4987-9234-0c99c5e1fe92",
+      "name": "AUDIO1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f2d85254-4c03-47c8-9fd9-ee74271788e3",
+              "name": "MENSAJE",
+              "value": "={{ $json.MENSAJE }}",
+              "type": "string"
+            },
+            {
+              "id": "a119ac7c-b141-49ce-b607-9c21874e0a7f",
+              "name": "Usuario",
+              "value": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1296,
+        -352
+      ],
+      "id": "8d97ccdc-a1d7-4df1-bd1b-5391e6379d5a",
+      "name": "TEXTO2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "82903ebd-7dff-4737-a0f1-cec2b0ad223e",
+              "name": "MENSAJE",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "0a62d821-aae0-49ba-8d22-1e3e7f47bf9d",
+              "name": "CLIENTE",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        592,
+        -352
+      ],
+      "id": "d9351911-94b9-4b2a-b08e-39e7531509d1",
+      "name": "TEXTO3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea575d92-5e94-4dab-8b9d-d09c1420fbf6",
+              "name": "MENSAJE",
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
+            },
+            {
+              "id": "e5ddc281-4a2f-4d8d-8c78-cad232ee757f",
+              "name": "USUARIO",
+              "value": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        -192
+      ],
+      "id": "d5767a9f-27ee-4d71-bf7d-df8d1fba5737",
+      "name": "IMAGEN1"
+    },
+    {
+      "parameters": {},
+      "id": "7fab6182-8e55-4409-8af3-fc5760af8a5c",
+      "name": "No Operation, do nothing1",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        3536,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "const msg = $json.message || '';\nconst wordCount = msg.split(/\\s+/).filter(w => w).length;\nconst { minWords, waitLong, waitShort } = items[0].json;\nconst waitSeconds = wordCount < minWords ? waitShort : waitLong;\nreturn [{ json: { context_id: $json.context_id, message: msg, waitSeconds } }];\n"
+      },
+      "id": "b8650dc0-6ea3-40e9-be64-b02e3695978c",
+      "name": "get wait seconds",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1488,
+        -352
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "=last_seen:{{ $json.context_id}}",
+        "value": "={{$now.toMillis()}}",
+        "keyType": "string",
+        "expire": true,
+        "ttl": "={{ $json.waitSeconds + 60 }}"
+      },
+      "id": "e5a1b98d-61cc-44f2-a563-98fd0a472aeb",
+      "name": "Set last_seen",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        1968,
+        -512
+      ],
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "waiting_reply",
+        "key": "=waiting_reply:{{$json.context_id}}",
+        "options": {}
+      },
+      "id": "46dcce28-d305-4449-b253-f6ae466b6756",
+      "name": "Get waiting_reply",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        1968,
+        -208
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ff99444-753d-4ef7-865c-7115761526b8",
+              "name": "waiting_reply",
+              "type": "string",
+              "value": "={{ $json.waiting_reply }}"
+            },
+            {
+              "id": "58ad6981-c35a-4dd6-b1cd-7c446b85e738",
+              "name": "context_id",
+              "type": "string",
+              "value": "={{ $('Config Parameters').item.json.context_id }}"
+            },
+            {
+              "id": "bd0535a2-be03-436b-8a2e-222c3e26fd04",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $('Config Parameters').item.json.message }}"
+            },
+            {
+              "id": "2f583f32-f231-4407-b773-c08b38d464f0",
+              "name": "waitSeconds",
+              "type": "number",
+              "value": "={{ $('get wait seconds').item.json.waitSeconds }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "3149e069-3985-4f6b-81e2-86dc2abd9194",
+      "name": "Mod input",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2144,
+        -208
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "8136ea21-d798-41fd-81ed-5c0e7fda73c5",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.waiting_reply != null}}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6ec9af68-992b-437b-8adf-3bd560e8136c",
+      "name": "waiting_reply?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2352,
+        -208
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "=waiting_reply:{{ $json.context_id }}",
+        "value": "true",
+        "expire": true,
+        "ttl": "={{ $json.waitSeconds + 5 }}"
+      },
+      "id": "3306a406-a3a2-4d42-922c-7be922b68941",
+      "name": "Set waiting_reply",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        2624,
+        -192
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "buffer",
+        "key": "=buffer_in:{{ $('get wait seconds').item.json.context_id }}",
+        "options": {}
+      },
+      "id": "5f1d9e06-6384-4552-85cd-123e006ff51b",
+      "name": "Get buffer",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        3552,
+        -240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "=buffer_in:{{ $('get wait seconds').item.json.context_id }}"
+      },
+      "id": "632d2ad5-2b0c-41c2-9b5a-dba7b04c027f",
+      "name": "Delete buffer_in",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        4144,
+        -512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "=waiting_reply:{{ $('get wait seconds').item.json.context_id }}"
+      },
+      "id": "5921987c-1273-40df-8783-5043999c7c5e",
+      "name": "Delete waiting_reply",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        4160,
+        -368
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": "={{ $json.waitSeconds+12}} "
+      },
+      "id": "f3e07f62-04d0-4e1c-8dee-bf91da313ed0",
+      "name": "WaitSeconds",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2800,
+        -192
+      ],
+      "webhookId": "17603783-e24d-4473-b200-3f21a1ee1ce1",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "=buffer_in:{{$json.context_id}}",
+        "messageData": "={{ JSON.stringify({\n\"message\": $json.message,\n\"timestamp\": $now\n}) }}\n"
+      },
+      "id": "5886d68a-e869-4ca2-b907-3389e1d4d8a7",
+      "name": "Buffer messages",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        1696,
+        -352
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "incr",
+        "key": "=buffer_count:{{$json.context_id}}",
+        "expire": "={{$json.waitSeconds + 60}}"
+      },
+      "id": "ef9ce100-4bc5-4945-9437-04db500bb36b",
+      "name": "Set buffer_count increment",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        1968,
+        -368
+      ],
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "last_seen",
+        "key": "=last_seen:{{$json.context_id}}",
+        "options": {}
+      },
+      "id": "896e2091-defd-4f06-993c-02793ce04788",
+      "name": "Get last_seen",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        2976,
+        -192
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "count",
+        "key": "=buffer_count:{{ $('Mod input').item.json.context_id }}",
+        "options": {}
+      },
+      "id": "b5fe4e39-70d1-4ed9-965b-90baa08cf9ac",
+      "name": "Get buffer_count",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        3152,
+        -192
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e8d80ab4-74a2-4c30-8500-8dddc5802eec",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.message }}"
+            },
+            {
+              "id": "7e7fcee4-14b3-4393-b516-b07a53c018b3",
+              "name": "context_id",
+              "type": "string",
+              "value": "={{$('get wait seconds').item.json.context_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5247bf6c-7523-4abc-8f9e-6fb8002fc6a9",
+      "name": "Map ouput",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4160,
+        -64
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "0f294c51-0629-4ae1-a009-68c2f5fd30b5",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{$json.count != null && Number($json.count) >= 3}}",
+              "rightValue": ""
+            },
+            {
+              "id": "df819099-1f6e-4bee-a017-32b729c836a3",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{($now.toMillis() - $('Get last_seen').item.json.last_seen) >= $('Mod input').item.json.waitSeconds * 1000}}",
+              "rightValue": ""
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "73be2c14-7d23-4157-bcd3-b376962c33f8",
+      "name": "Check Inactivity + Count",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3328,
+        -192
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "=buffer_count:{{ $('get wait seconds').item.json.context_id }}"
+      },
+      "id": "62e9cf2e-575e-4511-8073-674953443608",
+      "name": "Delete waiting_reply1",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        4160,
+        -224
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {},
+      "id": "965583d7-8b02-4018-ba1d-9a776161e8d0",
+      "name": "No Operation, do nothing2",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        2624,
+        -352
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": "={{ Math.max(0, Math.ceil(( $('Mod input').item.json.waitSeconds * 1000 - ($now.toMillis() - $('Get last_seen').item.json.last_seen)) / 1000)) }}"
+      },
+      "id": "03c3ca14-703b-4516-8938-49ea7a3dc10f",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        3696,
+        -64
+      ],
+      "webhookId": "8257d819-9bf1-4e0c-a89e-ecf4ba90dfcb",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {},
+      "id": "67fb4e97-4805-441c-ae02-c9f19d7b3abe",
+      "name": "No Operation, do nothing3",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        4464,
+        -352
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "// Run Once For All Items\nconst j = items[0].json;\nconst raw = Array.isArray(j.buffer) ? j.buffer : [];\n\n// 1) Parsear cada entrada lo más flexible posible\nconst buffer = raw\n  .map(x => {\n    let obj;\n    // Si viene como string JSON, lo parseo\n    if (typeof x === 'string') {\n      try {\n        obj = JSON.parse(x);\n      } catch {\n        return null;\n      }\n    } else if (typeof x === 'object') {\n      obj = x;\n    } else {\n      return null;\n    }\n\n    // 2) Extraer texto de message, sea string o anidado { text }\n    let textVal;\n    if (typeof obj.message === 'string') {\n      textVal = obj.message;\n    } else if (obj.message && typeof obj.message.text === 'string') {\n      textVal = obj.message.text;\n    } else {\n      return null;\n    }\n\n    // 3) Validar timestamp\n    if (!obj.timestamp) return null;\n\n    return {\n      text: textVal.trim(),\n      timestamp: obj.timestamp,\n    };\n  })\n  .filter(Boolean);\n\n// 4) Orden cronológico\nbuffer.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));\n\n// 5) Dedupe y concatenar\nconst unique = [...new Set(buffer.map(m => m.text))];\nconst consolidated = unique.join(' ');\n\n// 6) Devolver\nreturn [{\n  json: {\n    context_id: j.context_id,\n    message: consolidated,\n  }\n}];\n"
+      },
+      "id": "a6756663-50f9-4658-85db-0956df0d9483",
+      "name": "consolidate buffer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3776,
+        -240
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtenemos el mensaje agrupado\nconst rawMessage = $input.first().json.message;\n\n// Usamos regex para extraer todos los valores de \"text\"\nconst textMatches = rawMessage.match(/\"text\":\"([^\"]*)\"/g);\n\n// Si encontramos matches, extraemos solo los valores\nlet cleanText = \"\";\nif (textMatches) {\n  const texts = textMatches.map(match => {\n    // Extraemos el valor entre las comillas después de \"text\":\"\n    const value = match.match(/\"text\":\"([^\"]*)\"/)[1];\n    return value;\n  });\n  \n  // Unimos todos los textos con un espacio\n  cleanText = texts.join(\" \");\n}\n\n// Retornamos el texto limpio\nreturn [{\n  json: {\n    text: cleanText\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4448,
+        -64
+      ],
+      "id": "c396e184-3f3b-45eb-8de1-7952c8e30553",
+      "name": "textfinal"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9d714f7a-9741-451e-9e7e-be83d8066b09",
+              "name": "TEXTO",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "ef3d78f5-0dbf-4c2d-8204-5fb329bc9189",
+              "name": "ID",
+              "value": "={{ $('Webhook').item.json.body.messages[0].sender.identifier }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4720,
+        -64
+      ],
+      "id": "440ccb37-afff-44f1-a6fe-c982720b8c67",
+      "name": "Text final"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": ""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        4928,
+        -64
+      ],
+      "id": "f69dc8e5-d4f5-432f-89fb-6e729e75a106",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        4736,
+        128
+      ],
+      "id": "c829f379-d96f-4193-9aab-7ae4d016aa63",
+      "name": "OpenRouter Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        4864,
+        144
+      ],
+      "id": "ef5e32f4-7c61-40f8-bc6e-f144bf72014e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        5120,
+        144
+      ],
+      "id": "6bacbf34-7b76-4cc5-a130-32abda09ae27",
+      "name": "Memory"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        5008,
+        144
+      ],
+      "id": "54fcf32e-d12c-44bb-97a4-98e99c3a97fe",
+      "name": "Get memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        5168,
+        544
+      ],
+      "id": "a44b6daf-1a81-4601-b1db-4724bd5aefd5",
+      "name": "IMAGENES"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        5264,
+        544
+      ],
+      "id": "02ca494d-39e4-46b0-a84a-7e5ca490a8f1",
+      "name": "FAQ"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        5088,
+        336
+      ],
+      "id": "13fa3af4-210a-4366-be5f-edd6f4dca03c",
+      "name": "LIBRERIA IA"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "messages": {
+          "values": [
+            {}
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGeminiTool",
+      "typeVersion": 1.1,
+      "position": [
+        4992,
+        -192
+      ],
+      "id": "cfd5ea42-8bd2-4dd6-ab07-9eb057b6a3de",
+      "name": "Cerebro"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "10eee550-ca63-4b21-abf0-ba1136f829fb",
+              "leftValue": "={{ $json.output.has_image }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        5264,
+        -64
+      ],
+      "id": "138b94e7-06d7-4c78-80ea-9f883e8c012f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.output.image_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        5552,
+        -192
+      ],
+      "id": "c40adf30-002f-4671-9cee-c918ac314b1f",
+      "name": "DESCARGAR",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://chatwoot.zerotwelve.tech/api/v1/accounts/1/conversations/{{ $('Mapeo').item.json.conversation_id }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "wKJRLd6YrUZKmZmkHHJmpGqN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "={{ $json.content }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6352,
+        80
+      ],
+      "id": "2e20fd91-a285-4667-812a-9e4092148fe3",
+      "name": "TEXTO"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('If').item.json.output.text }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Tu única tarea es dividir el mensaje como máximo en 3 o 4  partes dependiendo de la longitud\n\n- Nunca modificar contexto real\n- Las partes que no son necesarias las dejas en \"null\" o vacía\n- Elimina signos/simbolos gramaticales como \"signos de admiracion, simbolo de abrir pregunta\"\n- Para preguntas puedes solo usar el simbolo de cerrar pregunta \"?\"\n- Se permite solo usar este simbolo ?\n- usar saltos de lineas estrategicos\n- puedes usar simbolos de precios, monedas\n\n# OBLIGATORIO: Nunca pasar por alto los emojis\n\n#FORMATO DE SALIDA\n\n{\n    \"parte1\":\"parte1\",\n    \"parte2\":\"parte2\",\n    \"parte3\":\"null\",\n    \"parte4\":\"null\"\n}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        5552,
+        64
+      ],
+      "id": "9786c648-6948-4497-85e4-58bf2e17835a",
+      "name": "Fragmentador"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        6128,
+        64
+      ],
+      "id": "aa9c259e-cff9-476d-8294-47816be3d67b",
+      "name": "IteraFragmento"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        5552,
+        272
+      ],
+      "id": "fbec24d1-ba1a-4034-a1fc-702a52739ea9",
+      "name": "gpt"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\n\nconst items = [];\n\n// Array con el orden específico de las partes\nconst orden = ['parte1', 'parte2', 'parte3', 'parte4'];\n\n// Iterar en el orden definido\nfor (const parte of orden) {\n  const contenido = output[parte];\n  \n  // Filtrar null, undefined, string vacío, y string \"null\"\n  if (contenido && \n      contenido !== null && \n      contenido !== undefined && \n      contenido !== 'null' && \n      contenido.trim() !== '') {\n    items.push({\n      json: {\n        parte: parte,\n        content: contenido\n      }\n    });\n  }\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5904,
+        64
+      ],
+      "id": "4aefa107-77d2-4a7e-a8d1-b4052432e146",
+      "name": "ArrayDeMensajes"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"parte1\":\"{{parte1}}\",\n\t\"parte2\":\"{{parte2}}\",\n    \"parte3\":\"{{parte3}}\",\n    \"parte4\":\"{{parte4}}\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        5696,
+        272
+      ],
+      "id": "19c2fdfa-7090-40cb-aa8a-c8af09f4b095",
+      "name": "output"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://chatwoot.zerotwelve.tech/api/v1/accounts/1/conversations/{{ $('Mapeo').item.json.conversation_id }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api_access_token",
+              "value": "wKJRLd6YrUZKmZmkHHJmpGqN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "attachments[]",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5760,
+        -192
+      ],
+      "id": "3e72ddf2-4736-47ef-af21-ee7209610d85",
+      "name": "envia_foto",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5968,
+        -192
+      ],
+      "id": "57e2a8cd-a046-4a60-afe3-9a72389e325d",
+      "name": "wait_img",
+      "webhookId": "677a8342-3d55-4051-9eaf-a98567bf268b"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        6496,
+        80
+      ],
+      "id": "2a386552-1515-4efb-9997-17efdf7602bf",
+      "name": "wait_DM",
+      "webhookId": "fd991471-e48c-4162-b265-9e59525934f8"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        4752,
+        336
+      ],
+      "id": "e4ba968c-e0a7-4241-800c-e1b5b4fc08a1",
+      "name": "LEAD"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.output.image_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        384,
+        -480
+      ],
+      "id": "84f70905-bd8c-4345-9054-839edde25600",
+      "name": "DESCARGAR1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.output.image_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        384,
+        -192
+      ],
+      "id": "ee4acd9a-9f82-43f7-b34e-7cbf982e4f75",
+      "name": "DESCARGAR2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        4896,
+        544
+      ],
+      "id": "ef3ccad9-f6af-4dbb-ba2e-cd755aebbaa5",
+      "name": "Experence"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        5040,
+        544
+      ],
+      "id": "98b933e1-741b-4161-8ffc-b55780581f47",
+      "name": "OpenRouter Chat Model1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst updatedItems = items.map((item) => {\n  const file_path = item?.json?.result?.file_path;\n  const publicUrl = `https://api.telegram.org/file/bot7873292058:AAH7TiqizzSLpTY-g1O-Do-ycOkhKb3Q0Rs/${file_path}`;\n  if (publicUrl.endsWith(\"undefined\")) {\n    // Add a comment to explain that the URL is not valid\n    // This is just a placeholder, replace it with your own logic\n    item.json.error = \"Invalid URL\";\n  } else {\n    item.json.publicUrl = publicUrl;\n  }\n  return item;\n});\n\nreturn updatedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        -192
+      ],
+      "id": "c84a5f27-30f4-407d-8e5a-a41b5f5cb6f5",
+      "name": "Transformer"
+    },
+    {
+      "parameters": {
+        "jsCode": "// This node can only generate code and cannot perform tasks involving 'binary' property from input or any keys inside the 'binary' property.\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        736,
+        -192
+      ],
+      "id": "df7db48b-5855-4ebd-9c72-7a26fc3927ec",
+      "name": "Binario"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "DESCARGAR1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "TEXTO3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DESCARGAR2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording1": {
+      "main": [
+        [
+          {
+            "node": "AUDIO1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image1": {
+      "main": [
+        [
+          {
+            "node": "IMAGEN1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AUDIO1": {
+      "main": [
+        [
+          {
+            "node": "TEXTO2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TEXTO3": {
+      "main": [
+        [
+          {
+            "node": "TEXTO2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAGEN1": {
+      "main": [
+        [
+          {
+            "node": "TEXTO2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get wait seconds": {
+      "main": [
+        [
+          {
+            "node": "Buffer messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set last_seen": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get waiting_reply": {
+      "main": [
+        [
+          {
+            "node": "Mod input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mod input": {
+      "main": [
+        [
+          {
+            "node": "waiting_reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "waiting_reply?": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set waiting_reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set waiting_reply": {
+      "main": [
+        [
+          {
+            "node": "WaitSeconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get buffer": {
+      "main": [
+        [
+          {
+            "node": "consolidate buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete buffer_in": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete waiting_reply": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WaitSeconds": {
+      "main": [
+        [
+          {
+            "node": "Get last_seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buffer messages": {
+      "main": [
+        [
+          {
+            "node": "Set buffer_count increment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set last_seen",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get waiting_reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set buffer_count increment": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get last_seen": {
+      "main": [
+        [
+          {
+            "node": "Get buffer_count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get buffer_count": {
+      "main": [
+        [
+          {
+            "node": "Check Inactivity + Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map ouput": {
+      "main": [
+        [
+          {
+            "node": "textfinal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Inactivity + Count": {
+      "main": [
+        [
+          {
+            "node": "Get buffer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete waiting_reply1": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check Inactivity + Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consolidate buffer": {
+      "main": [
+        [
+          {
+            "node": "Map ouput",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete buffer_in",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete waiting_reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete waiting_reply1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "textfinal": {
+      "main": [
+        [
+          {
+            "node": "Text final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TEXTO2": {
+      "main": [
+        [
+          {
+            "node": "get wait seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text final": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get memory": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAGENES": {
+      "ai_tool": [
+        [
+          {
+            "node": "LIBRERIA IA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "LIBRERIA IA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LIBRERIA IA": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cerebro": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "DESCARGAR",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fragmentador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DESCARGAR": {
+      "main": [
+        [
+          {
+            "node": "envia_foto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TEXTO": {
+      "main": [
+        [
+          {
+            "node": "wait_DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fragmentador": {
+      "main": [
+        [
+          {
+            "node": "ArrayDeMensajes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IteraFragmento": {
+      "main": [
+        [],
+        [
+          {
+            "node": "TEXTO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gpt": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Fragmentador",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ArrayDeMensajes": {
+      "main": [
+        [
+          {
+            "node": "IteraFragmento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Fragmentador",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "envia_foto": {
+      "main": [
+        [
+          {
+            "node": "wait_img",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait_img": {
+      "main": [
+        [
+          {
+            "node": "Fragmentador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait_DM": {
+      "main": [
+        [
+          {
+            "node": "IteraFragmento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LEAD": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DESCARGAR2": {
+      "main": [
+        [
+          {
+            "node": "Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DESCARGAR1": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Experence": {
+      "ai_tool": [
+        [
+          {
+            "node": "LEAD",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LIBRERIA IA",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "LEAD",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transformer": {
+      "main": [
+        [
+          {
+            "node": "Binario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Binario": {
+      "main": [
+        [
+          {
+            "node": "Analyze image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0e775e88-a7ec-45ea-ab16-eabc714616b1",
+  "meta": {
+    "instanceId": "6a4e231098ff28df371e2cac96557c451ba0c493dba885bd4dc264fa09c5ba5e"
+  },
+  "id": "rrAh49p19dpfpCq4",
+  "tags": []
+}
